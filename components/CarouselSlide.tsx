@@ -54,7 +54,6 @@ const CarouselSlide: React.FC<CarouselSlideProps> = ({ slide, config }) => {
           .poster-brand-dot { background-color: ${config.secondaryColor} !important; }
           .poster-brand-icon { border-color: ${config.secondaryColor}44 !important; }
           .poster-divider { background-color: ${config.secondaryColor} !important; }
-          .poster-url-line { background: linear-gradient(90deg, transparent, ${config.secondaryColor}, transparent) !important; }
           .poster-glow { background-color: ${config.secondaryColor} !important; }
         `}
       </style>
@@ -74,13 +73,13 @@ const CarouselSlide: React.FC<CarouselSlideProps> = ({ slide, config }) => {
       {/* Technical Motifs / Patterns */}
       {config.showPatterns && (
         <div className="poster-patterns">
-          <div 
-            className="poster-pattern-dots" 
-            style={{ color: config.textColor }} 
+          <div
+            className="poster-pattern-dots"
+            style={{ color: config.textColor }}
           />
-          <div 
-            className="poster-pattern-corner" 
-            style={{ color: config.textColor }} 
+          <div
+            className="poster-pattern-corner"
+            style={{ color: config.textColor }}
           />
           <div className="poster-pattern-letter" style={{ color: config.textColor }}>
             {slide.title.charAt(0)}
@@ -90,17 +89,14 @@ const CarouselSlide: React.FC<CarouselSlideProps> = ({ slide, config }) => {
 
       {/* Header / Brand */}
       <div className="poster-header">
-        <div className="poster-brand">
-          {(!config.logoUrl || config.logoPosition !== 'top-left') && (
-            <div className="poster-brand-top">
-               <div className="poster-brand-icon">
-                  <div className="poster-brand-dot" />
-               </div>
-               <span className="poster-brand-name">NexGen</span>
-            </div>
-          )}
-          <span className="poster-brand-series">Tech_Series_2025</span>
-        </div>
+        {(!config.logoUrl || config.logoPosition !== 'top-left') && (
+          <div className="poster-brand-top">
+             <div className="poster-brand-icon">
+                <div className="poster-brand-dot" />
+             </div>
+             <span className="poster-brand-name">NexGen</span>
+          </div>
+        )}
       </div>
 
       {/* Main Content Area - Center Aligned */}
@@ -131,18 +127,11 @@ const CarouselSlide: React.FC<CarouselSlideProps> = ({ slide, config }) => {
         />
       </div>
 
-      {/* Footer / CTA - Fixed at bottom */}
-      <div className="poster-footer">
-        <div className="poster-social">
-           <i className="fab fa-instagram poster-social-icon"></i>
-           <i className="fab fa-linkedin poster-social-icon"></i>
-           <i className="fab fa-twitter poster-social-icon"></i>
-        </div>
-        <div className="poster-url-container">
-           <span className="poster-url">{slide.website}</span>
-           <div className="poster-url-line" />
-        </div>
-      </div>
+      {/* Footer - New Design */}
+      <footer className="poster-footer-new">
+        <span className="poster-footer-text-right">منصة المستثمر</span>
+        <span className="poster-footer-text-left">al_investor.com</span>
+      </footer>
     </div>
   );
 };

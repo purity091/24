@@ -463,6 +463,30 @@
   color: #22d3ee;
 }
 
+/* Remove Logo Button */
+.remove-logo-button {
+  width: 100%;
+  padding: 0.625rem;
+  background-color: rgba(239, 68, 68, 0.1);
+  border: 1px solid #ef4444;
+  border-radius: 0.375rem;
+  font-size: 0.625rem;
+  font-weight: 700;
+  color: #ef4444;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.remove-logo-button:hover {
+  background-color: rgba(239, 68, 68, 0.2);
+  border-color: #dc2626;
+  color: #dc2626;
+}
+
 /* ========================================
    CSS Snippets
    ======================================== */
@@ -858,10 +882,11 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
   padding: 2rem;
   transition: all 0.7s cubic-bezier(0.23, 1, 0.32, 1);
   font-family: 'IBM Plex Sans Arabic', sans-serif;
+  box-sizing: border-box;
 }
 
 @media (min-width: 640px) {
@@ -945,13 +970,6 @@
   .poster-header {
     margin-bottom: 2rem;
   }
-}
-
-.poster-brand {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  text-align: right;
 }
 
 .poster-brand-top {
@@ -1126,14 +1144,21 @@
    ======================================== */
 
 .poster-image-container {
-  flex: 1;
   width: 100%;
+  max-height: 280px;
   position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
   margin: 1rem 0;
   overflow: hidden;
+  flex-shrink: 0;
+}
+
+@media (min-width: 640px) {
+  .poster-image-container {
+    max-height: 320px;
+  }
 }
 
 .poster-glow {
@@ -1144,6 +1169,8 @@
   filter: blur(80px);
   animation: pulse 2s infinite;
   opacity: 0.2;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
 @media (min-width: 640px) {
@@ -1157,91 +1184,87 @@
 .poster-image {
   position: relative;
   z-index: 10;
-  width: 100%;
-  height: 100%;
-  max-height: 220px;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
   object-fit: contain;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
   transition: transform 0.5s;
-}
-
-@media (min-width: 640px) {
-  .poster-image {
-    max-height: 300px;
-  }
+  display: block;
+  margin: 0 auto;
 }
 
 /* ========================================
-   Poster Footer
+   Poster Footer - New Design
    ======================================== */
 
-.poster-footer {
+.poster-footer-new {
   width: 100%;
+  height: 5px;
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
   align-items: center;
-  gap: 0.75rem;
   margin-top: auto;
-  padding-top: 1.5rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
   flex-shrink: 0;
+  position: relative;
+  background-color: rgba(255, 255, 255, 0.03);
+  box-sizing: border-box;
+}
+
+.poster-footer-text-right {
+  font-size: 0.625rem;
+  font-weight: 700;
+  color: inherit;
+  opacity: 0.9;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.poster-footer-text-left {
+  font-size: 0.625rem;
+  font-weight: 700;
+  color: inherit;
+  opacity: 0.9;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  font-family: monospace;
+  text-align: left;
 }
 
 @media (min-width: 640px) {
-  .poster-footer {
-    gap: 1rem;
-    padding-top: 2rem;
+  .poster-footer-text-right,
+  .poster-footer-text-left {
+    font-size: 0.75rem;
   }
+}
+
+/* Old Footer Styles - Deprecated */
+.poster-footer {
+  display: none;
 }
 
 .poster-social {
-  display: flex;
-  gap: 1.5rem;
-  opacity: 0.4;
+  display: none;
 }
 
 .poster-social-icon {
-  font-size: 0.75rem;
-}
-
-@media (min-width: 640px) {
-  .poster-social-icon {
-    font-size: 1.125rem;
-  }
+  display: none;
 }
 
 .poster-url-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  display: none;
 }
 
 .poster-url {
-  font-size: 0.5rem;
-  font-weight: 900;
-  letter-spacing: 0.4em;
-  text-transform: uppercase;
-  opacity: 0.8;
-}
-
-@media (min-width: 640px) {
-  .poster-url {
-    font-size: 0.625rem;
-  }
+  display: none;
 }
 
 .poster-url-line {
-  width: 5rem;
-  height: 1px;
-  margin-top: 0.25rem;
-  background: linear-gradient(90deg, transparent, currentColor, transparent);
-  opacity: 0.2;
-}
-
-@media (min-width: 640px) {
-  .poster-url-line {
-    width: 8rem;
-  }
+  display: none;
 }
 
 /* ========================================
