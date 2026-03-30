@@ -38,6 +38,7 @@ const SNIPPETS = [
 
 const App: React.FC = () => {
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const slideImageInputRef = useRef<HTMLInputElement>(null);
   const posterRef = useRef<HTMLDivElement>(null);
   const [isExporting, setIsExporting] = useState(false);
 
@@ -52,7 +53,8 @@ const App: React.FC = () => {
       showPatterns: true,
       customCss: '',
       logoUrl: undefined,
-      logoPosition: 'top-left'
+      logoPosition: 'top-left',
+      brandName: 'منصة المستثمر'
     },
     isGenerating: false,
     topic: '',
@@ -102,6 +104,17 @@ const App: React.FC = () => {
     }
   };
 
+  const handleSlideImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        updateCurrentSlide({ imageUrl: reader.result as string });
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
   const updateCurrentSlide = (updates: Partial<Slide>) => {
     const newSlides = [...state.slides];
     newSlides[state.currentSlideIndex] = { ...newSlides[state.currentSlideIndex], ...updates };
@@ -115,8 +128,7 @@ const App: React.FC = () => {
     try {
       const dataUrl = await htmlToImage.toPng(posterRef.current, {
         quality: 1,
-        pixelRatio: 2,
-        fontEmbedCSS: true,
+        pixelRatio: 3,
       });
 
       const link = document.createElement('a');
@@ -326,6 +338,43 @@ const App: React.FC = () => {
           {state.activeTab === 'text' && (
              <section className="animate-in fade-in">
                 <div className="text-editor-section">
+                   <div className="text-field-group">
+                      <span className="text-field-label">إسم العلامة (Header)</span>
+                      <input 
+                        type="text" 
+                        value={state.config.brandName || ''} 
+                        onChange={(e) => setState(prev => ({ ...prev, config: { ...prev.config, brandName: e.target.value } }))} 
+                        className="text-field-input" 
+                        placeholder="منصة المستثمر"
+                      />
+                   </div>
+                   
+                   <div className="logo-divider">
+                     <span>محتوى الشريحة</span>
+                   </div>
+
+                    <div className="logo-divider">
+                      <span>صورة المحتوى</span>
+                    </div>
+
+                    <div className="logo-position-section">
+                       <button onClick={() => slideImageInputRef.current?.click()} className="logo-upload-button">
+                          <i className="fas fa-camera"></i> رفع صورة من جهازك
+                       </button>
+                       <input type="file" ref={slideImageInputRef} className="hidden" accept="image/*" onChange={handleSlideImageUpload} />
+                       
+                       <div className="text-field-group" style={{ marginTop: '0.5rem' }}>
+                          <span className="text-field-label">أو رابط صورة (URL)</span>
+                          <input 
+                            type="text" 
+                            value={state.slides[state.currentSlideIndex].imageUrl || ''} 
+                            onChange={(e) => updateCurrentSlide({ imageUrl: e.target.value })} 
+                            className="text-field-input" 
+                            placeholder="https://..."
+                          />
+                       </div>
+                    </div>
+
                    {['title', 'subtitle', 'description', 'price', 'website'].map(field => (
                      <div key={field} className="text-field-group">
                         <span className="text-field-label">{field}</span>
@@ -431,8 +480,8 @@ const App: React.FC = () => {
         {/* Studio Status Bar */}
         <div className="status-bar">
            <div className="status-info">
-             <span>Resolution: 1080 x 1350 (2x Export)</span>
-             <span>Format: PNG</span>
+             <span>Resolution: 1080 x 1920 (High Definition)</span>
+             <span>Format: PNG (9:16)</span>
            </div>
            <div className="status-indicator">
              <span>Render: html-to-image v1.11</span>

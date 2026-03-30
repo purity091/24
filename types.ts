@@ -31,6 +31,7 @@ export interface DesignConfig {
   logoUrl?: string;
   selectedPresetLogo?: string; // Name of selected preset logo (e.g., 'logo-1.png')
   logoPosition: LogoPosition;
+  brandName?: string;
 }
 
 export type TabType = 'ai' | 'text' | 'design' | 'customize';

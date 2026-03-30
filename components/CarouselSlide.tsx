@@ -10,11 +10,11 @@ interface CarouselSlideProps {
 const CarouselSlide: React.FC<CarouselSlideProps> = ({ slide, config }) => {
   const getLogoPositionStyle = () => {
     switch (config.logoPosition) {
-      case 'top-left': return { top: '2rem', left: '2rem' };
-      case 'top-right': return { top: '2rem', right: '2rem' };
-      case 'bottom-left': return { bottom: '2rem', left: '2rem' };
-      case 'bottom-right': return { bottom: '2rem', right: '2rem' };
-      default: return { top: '2rem', right: '2rem' };
+      case 'top-left': return { top: '32px', left: '32px' };
+      case 'top-right': return { top: '32px', right: '32px' };
+      case 'bottom-left': return { bottom: '32px', left: '32px' };
+      case 'bottom-right': return { bottom: '32px', right: '32px' };
+      default: return { top: '32px', right: '32px' };
     }
   };
 
@@ -78,7 +78,11 @@ const CarouselSlide: React.FC<CarouselSlideProps> = ({ slide, config }) => {
             style={{ color: config.textColor }}
           />
           <div
-            className="poster-pattern-corner"
+            className="poster-pattern-corner-tl"
+            style={{ color: config.textColor }}
+          />
+          <div
+            className="poster-pattern-corner-br"
             style={{ color: config.textColor }}
           />
           <div className="poster-pattern-letter" style={{ color: config.textColor }}>
@@ -94,7 +98,7 @@ const CarouselSlide: React.FC<CarouselSlideProps> = ({ slide, config }) => {
              <div className="poster-brand-icon">
                 <div className="poster-brand-dot" />
              </div>
-             <span className="poster-brand-name">NexGen</span>
+             <span className="poster-brand-name">{config.brandName || 'منصة المستثمر'}</span>
           </div>
         )}
       </div>
@@ -127,10 +131,10 @@ const CarouselSlide: React.FC<CarouselSlideProps> = ({ slide, config }) => {
         />
       </div>
 
-      {/* Footer - New Design */}
+      {/* Footer - Professional Branding */}
       <footer className="poster-footer-new">
-        <span className="poster-footer-text-right">منصة المستثمر</span>
-        <span className="poster-footer-text-left">al_investor.com</span>
+        <span className="poster-footer-text-right">منصة المستثمر الاقتصادية</span>
+        <span className="poster-footer-text-left">al-investor.com</span>
       </footer>
     </div>
   );
